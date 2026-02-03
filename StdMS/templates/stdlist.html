@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+    {% comment %} <h1>Student List</h1>
+    <h2>Name - Class - Marks - Photo</h2>
+    {% for student in students %}
+   <div class="student-card">
+    {{ student.name }} - {{ student.student_class }} - {{ student.marks }}
+
+    {% if student.photo %}
+        <img src="{{ student.photo.url }}" alt="{{ student.name }}" width="200">
+    {% endif %}
+    </div>
+
+          
+    </div>
+    {% endfor %} {% endcomment %}
+
+    <h1>Student List</h1>
+
+<table class="student-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Class</th>
+            <th>Photo</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.age }}</td>
+            <td>{{ student.student_class }}</td>
+            
+            <td>
+                {% if student.photo %}
+                    <img src="{{ student.photo.url }}" alt="{{ student.name }}">
+                {% else %}
+                    No Photo
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+    
+</body>
+</html>
